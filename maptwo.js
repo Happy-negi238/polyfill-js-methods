@@ -1,11 +1,11 @@
-Array.prototype.mapTwo = function(){
-    let mapValue = [];
+Array.prototype.mapTwo = function(userfn){
+    const updatedValue = [];
     for(let i = 0; i<this.length; i++){
-        let value = this[i] * 2;
-        mapValue.push(value);
+        updatedValue.push(userfn(this[i]));
     }
-    return mapValue;
+    return updatedValue;
 }
 
-const arr = [1, 2, 3, 4 ,3 ,6 ,4 ,3];
-console.log(arr.mapTwo());
+const arr = [1, 2, 3, 4, 5, 6, 7, 8];
+const newValue = arr.mapTwo((e) => e * 2);
+console.log(newValue);
